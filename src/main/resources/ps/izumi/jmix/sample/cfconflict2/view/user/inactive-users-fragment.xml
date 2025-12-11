@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<fragment xmlns="http://jmix.io/schema/flowui/fragment">
+    <data>
+        <collection id="inactiveUsersDc" class="ps.izumi.jmix.sample.cfconflict2.entity.User">
+            <loader id="inactiveUsersDl">
+                <query>
+                    <![CDATA[select u from User u where u.active <> true]]>
+                </query>
+            </loader>
+            <fetchPlan extends="_base"/>
+        </collection>
+    </data>
+
+    <content>
+        <vbox id="root" margin="true,false,false,false" expand="fragmentUsersGrid">
+            <hbox id="buttonsPanel">
+                <startSlot>
+                    <button id="createButton" action="fragmentUsersGrid.createAction"/>
+                    <button id="editButton" action="fragmentUsersGrid.editAction"/>
+                    <button id="removeButton" action="fragmentUsersGrid.removeAction"/>
+                </startSlot>
+                <endSlot>
+                    <simplePagination id="pagination"
+                                      dataLoader="inactiveUsersDl"
+                                      itemsPerPageVisible="true"
+                                      itemsPerPageItems="10, 20, 50, 100, 500, 1000, 5000"/>
+                </endSlot>
+            </hbox>
+            <dataGrid id="fragmentUsersGrid" dataContainer="inactiveUsersDc" width="100%">
+                <actions>
+                    <action id="createAction" type="list_create"/>
+                    <action id="editAction" type="list_edit"/>
+                    <action id="removeAction" type="list_remove"/>
+                </actions>
+                <columns>
+                    <column property="username"/>
+                    <column property="firstName"/>
+                    <column property="lastName"/>
+                </columns>
+            </dataGrid>
+        </vbox>
+    </content>
+</fragment>
